@@ -35,7 +35,7 @@ export function TopBar({
   const canRunTests = currentActor.role === 'Admin' || currentActor.role === 'SecurityEngineer';
 
   return (
-    <header className="no-print h-16 px-6 bg-white border-b border-slate-200 flex items-center justify-between gap-8 shrink-0">
+    <header className="no-print min-h-16 px-4 md:px-6 py-3 md:py-0 md:h-16 bg-white border-b border-slate-200 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 md:gap-8 shrink-0">
       <div className="flex items-center gap-2 text-sm min-w-0">
         <span className="text-slate-400 whitespace-nowrap">AegisAI</span>
         <span className="text-slate-300" aria-hidden="true">
