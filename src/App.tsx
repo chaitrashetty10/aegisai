@@ -253,7 +253,7 @@ export default function App() {
     .filter((e) => e.verdict === 'Inconclusive' && !e.promotedToFindingId).length;
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col md:flex-row bg-slate-50 text-slate-900">
       <Sidebar
         activeSection={activeSection}
         onSelectSection={setActiveSection}
@@ -300,7 +300,7 @@ export default function App() {
           </div>
         )}
 
-        <main className="flex-1 p-6">
+        <main className="flex-1 p-4 md:p-6 min-w-0">
           {activeSection === 'overview' && (
             <OverviewView
               scopeStatement={data.scopeStatement}
