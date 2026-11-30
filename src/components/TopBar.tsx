@@ -1,0 +1,89 @@
+import { Play, UserCheck } from 'lucide-react';
+import type { Actor, Role } from '../types/aegis';
+import type { NavSection } from './Sidebar';
+
+interface TopBarProps {
+  activeSection: NavSection;
+  actors: Actor[];
+  currentActor: Actor;
+  onChangeActor: (actorId: string) => void;
+  onQuickRun: () => void;
+}
+
+const SECTION_TITLES: Record<NavSection, string> = {
+  overview: 'Summary & How It Works',
+  registry: '1. AI Apps & Safe Sandboxes',
+  orchestrator: '2. Run Security Checks',
+  findings: '3. Review & Fix Issues',
+  audit: '4. Reports & Activity History',
+};
+
+const ROLE_LABELS: Record<Role, string> = {
+  Admin: 'Admin (Full Access)',
+  SecurityEngineer: 'Engineer (Run Tests & Fix)',
+  Reviewer: 'Reviewer (Approve & Reject)',
+  Viewer: 'Viewer (Read Reports & Logs)',
+};
+
+export function TopBar({
+  activeSection,
+  actors,
+  currentActor,
+  onChangeActor,
+  onQuickRun,
+}: TopBarProps) {
+  const canRunTests = currentActor.role === 'Admin' || currentActor.role === 'SecurityEngineer';
+
+  return (
+    <header className="no-print h-16 px-6 bg-white border-b border-slate-200 flex items-center justify-between gap-8 shrink-0">
+      <div className="flex items-center gap-2 text-sm min-w-0">
+        <span className="text-slate-400 whitespace-nowrap">AegisAI</span>
+        <span className="text-slate-300" aria-hidden="true">
+          /
+        </span>
+        <h1 className="font-semibold text-slate-900 truncate">
+          {SECTION_TITLES[activeSection]}
+        </h1>
+      </div>
+
+      <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-2">
+          <UserCheck className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
+          <label htmlFor="actor-switcher" className="text-xs text-slate-500 hidden md:inline whitespace-nowrap">
+            Signed in as:
+          </label>
+          <select
+            id="actor-switcher"
+            value={currentActor.id}
+            onChange={(e) => onChangeActor(e.target.value)}
+            className="h-9 px-3 text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+          >
+            {actors.map((actor) => (
+              <option key={actor.id} value={actor.id}>
+                {actor.name} — {ROLE_LABELS[actor.role]}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button
+          type="button"
+          onClick={onQuickRun}
+          className={`h-9 px-4 inline-flex items-center gap-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            canRunTests
+              ? 'bg-blue-700 text-white hover:bg-blue-800'
+              : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+          }`}
+          title={
+            canRunTests
+              ? 'Go to Step 2 to run security checks'
+              : `Your current role (${currentActor.role}) is view/review only`
+          }
+        >
+          <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>Run Security Check</span>
+        </button>
+      </div>
+    </header>
+  );
+}

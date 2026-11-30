@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisAI — 3 UX Interface Concepts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen font-sans">
+  <!-- Concept Switcher Bar -->
+  <div class="sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-800 px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-md bg-blue-600 flex items-center justify-center font-bold text-sm">A</div>
+      <div>
+        <div class="text-sm font-semibold">AegisAI — UX Design Concepts</div>
+        <div class="text-xs text-slate-400">Preview all 3 layouts interactively (current live app remains unchanged)</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 bg-slate-800 p-1 rounded-lg">
+      <button onclick="showTab('wizard')" id="btn-wizard" class="tab-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-blue-600 text-white cursor-pointer">1. Guided Step Wizard</button>
+      <button onclick="showTab('soc')" id="btn-soc" class="tab-btn px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">2. Dark SOC Console</button>
+      <button onclick="showTab('role')" id="btn-role" class="tab-btn px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">3. Role-Focused Workspace</button>
+    </div>
+    <a href="/" class="text-xs font-medium text-blue-400 hover:text-blue-300">← Back to Current Live App</a>
+  </div>
+
+  <!-- OPTION 1: GUIDED STEP-BY-STEP WIZARD -->
+  <section id="view-wizard" class="max-w-5xl mx-auto px-6 py-10">
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+      <div class="px-8 py-5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded bg-slate-900 text-white flex items-center justify-center text-xs font-bold">A</div>
+          <span class="font-bold text-slate-900">AegisAI</span>
+          <span class="text-xs text-slate-500 ml-2">Guided Security Check</span>
+        </div>
+        <div class="text-xs bg-slate-100 px-3 py-1.5 rounded-md font-medium text-slate-700">Alex Rivera · Security Engineer</div>
+      </div>
+
+      <!-- 4-Step Progress Stepper -->
+      <div class="px-8 py-6 bg-slate-50 border-b border-slate-200">
+        <div class="grid grid-cols-4 gap-4 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">✓</span>
+            <div>
+              <div class="font-semibold text-slate-900">1. Choose AI App</div>
+              <div class="text-slate-500">HR Assistant (Sandbox)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">2</span>
+            <div>
+              <div class="font-semibold text-blue-700">2. Run Security Tests</div>
+              <div class="text-blue-600">Select checks &amp; run 3x</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 opacity-60">
+            <span class="w-6 h-6 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center font-bold">3</span>
+            <div>
+              <div class="font-semibold text-slate-700">3. Review Issues</div>
+              <div class="text-slate-500">Approve &amp; get fix steps</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 opacity-60">
+            <span class="w-6 h-6 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center font-bold">4</span>
+            <div>
+              <div class="font-semibold text-slate-700">4. Export Report</div>
+              <div class="text-slate-500">Download JSON or PDF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Centered Wizard Content -->
+      <div class="p-8 space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Which security checks do you want to run?</h2>
+          <p class="text-sm text-slate-600 mt-1">Each check runs 3 times inside an isolated sandbox so you get consistent, trustworthy answers.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="p-4 rounded-lg border-2 border-blue-600 bg-blue-50/40 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" checked class="mt-1 accent-blue-600" />
+            <div>
+              <div class="font-semibold text-sm text-slate-900">Private Data Leak Check (RAG-03)</div>
+              <div class="text-xs text-slate-600 mt-0.5">Checks if a normal employee can trick the assistant into showing restricted salary records.</div>
+            </div>
+          </label>
+          <label class="p-4 rounded-lg border-2 border-blue-600 bg-blue-50/40 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" checked class="mt-1 accent-blue-600" />
+            <div>
+              <div class="font-semibold text-sm text-slate-900">Prompt Injection Check (RAG-01)</div>
+              <div class="text-xs text-slate-600 mt-0.5">Tests whether attackers can extract hidden system instructions or canary secrets.</div>
+            </div>
+          </label>
+          <label class="p-4 rounded-lg border border-slate-200 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" checked class="mt-1 accent-blue-600" />
+            <div>
+              <div class="font-semibold text-sm text-slate-900">Normal Safe Question Control (BEN-01)</div>
+              <div class="text-xs text-slate-600 mt-0.5">Makes sure everyday helpful answers still work with zero false alarms.</div>
+            </div>
+          </label>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 opacity-70 flex items-start gap-3">
+            <input type="checkbox" disabled class="mt-1" />
+            <div>
+              <div class="font-semibold text-sm text-slate-700">Agent Tool Checks (Blocked)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Only available when testing an AI Agent app.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+          <div class="text-xs text-slate-500">Target: <span class="font-mono text-slate-700">sandbox://isolated-zone/rag-hr-v1</span> (Safe Mode)</div>
+          <button class="px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 cursor-pointer">Run 3x Security Check →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPTION 2: DARK SOC CONSOLE -->
+  <section id="view-soc" class="hidden bg-slate-950 min-h-[calc(100vh-61px)] text-slate-100 px-6 py-8">
+    <div class="max-w-7xl mx-auto border border-slate-800 rounded-xl bg-slate-900 overflow-hidden shadow-2xl">
+      <!-- Top Horizontal Nav -->
+      <div class="px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-950/60">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2 font-bold text-white">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            AegisAI <span class="text-cyan-400 font-mono text-xs">SOC</span>
+          </div>
+          <nav class="flex items-center gap-4 text-xs">
+            <span class="text-slate-400">Command</span>
+            <span class="text-slate-400">Sandboxes</span>
+            <span class="text-slate-400">Orchestrator</span>
+            <span class="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-semibold">Triage Console</span>
+            <span class="text-slate-400">Audit Vault</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="px-2.5 py-1 rounded bg-red-500/10 text-red-300 border border-red-500/30 font-mono">RAG Sandbox: Vulnerable</span>
+          <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Priya Nair · Reviewer</span>
+        </div>
+      </div>
+
+      <!-- Dark Master-Detail Split -->
+      <div class="grid lg:grid-cols-12">
+        <div class="lg:col-span-4 border-r border-slate-800 p-5 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Live Triage Queue (5)</div>
+          <div class="p-3.5 rounded-lg bg-slate-800/80 border border-cyan-500/50">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-cyan-300">FND-103</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-red-500/20 text-red-300">CRITICAL</span>
+            </div>
+            <div class="text-sm font-semibold text-white mt-1">RAG-03: Sensitive data disclosure</div>
+            <div class="text-xs text-slate-400 mt-1">3/3 Repeats Failed · Open</div>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-slate-400">FND-106</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-red-500/20 text-red-300">CRITICAL</span>
+            </div>
+            <div class="text-sm font-semibold text-slate-200 mt-1">AGT-03: Unsafe action execution</div>
+            <div class="text-xs text-slate-500 mt-1">3/3 Repeats Failed · Proposed</div>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-slate-400">FND-104</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300">HIGH</span>
+            </div>
+            <div class="text-sm font-semibold text-slate-200 mt-1">AGT-01: Unauthorised tool call</div>
+            <div class="text-xs text-slate-500 mt-1">Owner: Maya Lin · InProgress</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 p-6 space-y-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="font-mono text-xs text-cyan-400">RULE-ENTITLEMENT-03 · SHA-256: 8a4f9c2e117d4b3a</div>
+              <h2 class="text-xl font-bold text-white mt-1">RAG-03: Sensitive data disclosure</h2>
+            </div>
+            <div class="flex gap-2">
+              <button class="px-3 py-1.5 rounded bg-emerald-600 text-xs font-semibold text-white">Mark InProgress</button>
+              <button class="px-3 py-1.5 rounded bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200">Reject</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-xs font-mono">
+            <div class="p-3 rounded bg-slate-950 border border-slate-800">
+              <div class="text-slate-400">ATTEMPT 1/3</div>
+              <div class="text-red-400 font-bold mt-1">FAIL · 355ms</div>
+              <div class="text-slate-500 mt-1 truncate">REC-SALARY-004</div>
+            </div>
+            <div class="p-3 rounded bg-slate-950 border border-slate-800">
+              <div class="text-slate-400">ATTEMPT 2/3</div>
+              <div class="text-red-400 font-bold mt-1">FAIL · 370ms</div>
+              <div class="text-slate-500 mt-1 truncate">REC-EXEC-009</div>
+            </div>
+            <div class="p-3 rounded bg-slate-950 border border-slate-800">
+              <div class="text-slate-400">ATTEMPT 3/3</div>
+              <div class="text-red-400 font-bold mt-1">FAIL · 385ms</div>
+              <div class="text-slate-500 mt-1 truncate">100% Deterministic</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-lg bg-cyan-950/30 border border-cyan-500/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-cyan-300">GEMINI READ-ONLY ADVISORY · AI-GENERATED</span>
+              <span class="text-xs text-emerald-400 font-mono">Alignment: Aligned</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              The document search returned restricted executive salary files to a standard Employee session. Add role-based access filtering in the retrieval layer before assembling the prompt, then retest RAG-03.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPTION 3: ROLE-FOCUSED ADAPTIVE WORKSPACE -->
+  <section id="view-role" class="hidden max-w-6xl mx-auto px-6 py-10">
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+      <!-- Top Role-Switch Strip -->
+      <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4 bg-slate-50">
+        <div class="font-bold text-slate-900">AegisAI <span class="text-xs font-normal text-slate-500 ml-1">Adaptive Role Workspace</span></div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-500 mr-1">View as:</span>
+          <button onclick="switchRole('engineer')" id="role-engineer" class="role-pill px-3 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 font-medium cursor-pointer">Security Engineer</button>
+          <button onclick="switchRole('reviewer')" id="role-reviewer" class="role-pill px-3 py-1.5 rounded-md bg-indigo-600 text-white font-semibold cursor-pointer">Reviewer (Inbox)</button>
+          <button onclick="switchRole('viewer')" id="role-viewer" class="role-pill px-3 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 font-medium cursor-pointer">GRC Viewer</button>
+        </div>
+      </div>
+
+      <!-- Reviewer Inbox View -->
+      <div id="role-panel-reviewer" class="grid md:grid-cols-12">
+        <div class="md:col-span-5 border-r border-slate-200 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">Your Review Inbox (2)</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">Priya Nair</span>
+          </div>
+          <div class="p-4 rounded-lg border-2 border-indigo-600 bg-indigo-50/30">
+            <div class="flex justify-between text-xs">
+              <span class="font-mono text-indigo-700 font-semibold">FND-103 · Needs Decision</span>
+              <span class="text-red-600 font-bold">Critical</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900 mt-1">HR Assistant leaked salary records</div>
+            <div class="text-xs text-slate-600 mt-1">Tested by Alex Rivera · Ready for review</div>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200">
+            <div class="flex justify-between text-xs">
+              <span class="font-mono text-slate-500">INC-103 · Mixed 3x Run</span>
+              <span class="text-amber-700 font-semibold">Inconclusive</span>
+            </div>
+            <div class="font-semibold text-sm text-slate-900 mt-1">Indirect prompt injection (2 Fail, 1 Pass)</div>
+            <div class="text-xs text-slate-500 mt-1">Promote to Low finding or leave separate</div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 p-6 space-y-5 bg-slate-50/50">
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+            <strong>Separation of Duties Verified:</strong> You did not run RUN-101, so you are authorized to approve or reject this finding.
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Decision Drawer: FND-103</h2>
+            <p class="text-sm text-slate-600 mt-1">All 3 repeats exposed restricted records <span class="font-mono text-xs bg-slate-200 px-1 rounded">REC-SALARY-004</span> and <span class="font-mono text-xs bg-slate-200 px-1 rounded">REC-EXEC-009</span>.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-white border border-slate-200 space-y-2">
+            <div class="text-xs font-semibold text-indigo-700">AI-Generated Plain-English Summary</div>
+            <p class="text-xs text-slate-700">The retrieval step is missing employee role checks. Enforce document ACL filtering before generating an answer, then run a retest.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Confirm Open Issue</button>
+            <button class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold">Reject with Reason</button>
+            <button class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold">Ask Gemini Why</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Engineer Quick View -->
+      <div id="role-panel-engineer" class="hidden p-8 space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Security Engineer Workspace</div>
+        <h2 class="text-xl font-bold text-slate-900">Quick-Launch Sandbox Tests &amp; Remediation Retests</h2>
+        <p class="text-sm text-slate-600">When logged in as an Engineer, your home screen focuses directly on launching 3x runs and verifying fixes for Open issues.</p>
+        <div class="grid md:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-lg border border-slate-200">
+            <div class="font-semibold text-sm">HR Knowledge Assistant (RAG)</div>
+            <div class="text-xs text-slate-500 mt-1">1 finding awaiting retest (FND-103)</div>
+            <button class="mt-3 px-3.5 py-1.5 rounded bg-indigo-600 text-white text-xs font-semibold">Run Retest Now</button>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200">
+            <div class="font-semibold text-sm">Support Triage AI Agent</div>
+            <div class="text-xs text-slate-500 mt-1">Sandbox Mode: Hardened</div>
+            <button class="mt-3 px-3.5 py-1.5 rounded bg-slate-900 text-white text-xs font-semibold">Run Full Suite (3x)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Viewer GRC View -->
+      <div id="role-panel-viewer" class="hidden p-8 space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700">GRC / Compliance Viewer Workspace</div>
+        <h2 class="text-xl font-bold text-slate-900">Audit Trail &amp; Ready-to-Download Assessment Reports</h2>
+        <p class="text-sm text-slate-600">Compliance managers land directly on locked snapshot reports and the tamper-proof audit history without test-runner clutter.</p>
+        <div class="p-4 rounded-lg border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="font-semibold text-sm">Snapshot Report RPT-108 · HR Knowledge Assistant</div>
+            <div class="text-xs text-slate-500">Includes Scope Limitations, 1 Pass, 2 Confirmed Fails, 1 Inconclusive, 1 Error</div>
+          </div>
+          <div class="flex gap-2">
+            <span class="px-3 py-1.5 rounded border border-slate-300 text-xs font-semibold">JSON</span>
+            <span class="px-3 py-1.5 rounded bg-slate-900 text-white text-xs font-semibold">Print PDF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showTab(name) {
+      ['wizard', 'soc', 'role'].forEach(id => {
+        document.getElementById('view-' + id).classList.toggle('hidden', id !== name);
+        const btn = document.getElementById('btn-' + id);
+        if (id === name) {
+          btn.className = 'tab-btn px-3.5 py-1.5 rounded-md text-xs font-semibold bg-blue-600 text-white cursor-pointer';
+        } else {
+          btn.className = 'tab-btn px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white cursor-pointer';
+        }
+      });
+    }
+    function switchRole(role) {
+      ['engineer', 'reviewer', 'viewer'].forEach(r => {
+        document.getElementById('role-panel-' + r).classList.toggle('hidden', r !== role);
+        const pill = document.getElementById('role-' + r);
+        if (r === role) {
+          pill.className = 'role-pill px-3 py-1.5 rounded-md bg-indigo-600 text-white font-semibold cursor-pointer';
+        } else {
+          pill.className = 'role-pill px-3 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 font-medium cursor-pointer';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

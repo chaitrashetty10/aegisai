@@ -1,0 +1,8 @@
+{
+  "name": "AegisAI — AI Security Testing & Governance",
+  "description": "Enterprise AI application security testing, deterministic evaluation, finding lifecycle governance, and audit reporting prototype.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
